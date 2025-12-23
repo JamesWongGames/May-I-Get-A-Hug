@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>May I Get A Hug?</title>
+    <link rel="icon" href="heart.png" type="image/png">
+    <style>
+        body {
+            background-color: rgb(244, 228, 201);
+            text-align: center;
+            padding-top: 300px;
+            position: relative;
+        }
+        .main-text {
+            font-weight: bold;
+            font-size: 35px;
+            color: black;
+            font-family: Arial, sans-serif;
+            display: inline-block;
+        }
+        .hug {
+            position: absolute;
+            top: 125px;
+            right: 690px;
+            width: 200px;
+            z-index: 10;
+        }
+        /* optional animated hug: move it when we add .hug-come */
+        .hug { transition: transform 450ms cubic-bezier(.2,.9,.2,1); }
+        .hug.hug-come { transform: translate(-70px, 130px) scale(1.05); }
+        .hug-answer-yes {
+            font-weight: bold;
+            font-size: 25px;
+            color: black;
+            font-family: Arial, sans-serif;
+            display: inline-block;
+            position: absolute;
+            top: 380px;
+            right: 790px;
+            padding: 8px 12px;           /* give it inner spacing so it looks like a box */
+            background: rgb(18, 179, 87);         /* white box on beige background */
+            border: 5px solid rgb(18, 179, 87); /* green border to match style */
+            border-radius: 6px;         /* rounded corners */
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            z-index: 20;                /* ensure it appears above other content */
+        }
+        .hug-answer-no {
+            font-weight: bold;
+            font-size: 25px;
+            color: black;
+            font-family: Arial, sans-serif;
+            display: inline-block;
+            position: absolute;
+            top: 380px;
+            right: 675px;
+            padding: 8px 12px;           /* give it inner spacing so it looks like a box */
+            background: rgb(207, 42, 18);         /* white box on beige background */
+            border: 5px solid rgb(207, 42, 42); /* green border to match style */
+            border-radius: 6px;         /* rounded corners */
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            z-index: 20;                /* ensure it appears above other content */
+        }
+        /* unify base behaviour (hover, focus) for interactive elements */
+        .hug-answer-yes, .hug-answer-no {
+            cursor: pointer;
+            transition: transform 150ms ease, box-shadow 150ms ease;
+        }
+        .hug-answer-yes:hover, .hug-answer-no:hover { transform: translateY(-3px); }
+        .hug-answer-yes:active, .hug-answer-no:active { transform: translateY(-1px); }
+        .hug-answer-yes:focus, .hug-answer-no:focus { outline: 3px solid rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body>
+    <span class="main-text">May I Get A Hug?</span>
+    <img class="hug" src="Hugs.gif" alt="Hug">
+    <button class="hug-answer-yes" type="button">YES!</button>
+    <button class="hug-answer-no" type="button">NO!</button>
+    <script>
+        (function(){
+            const yes = document.querySelector('.hug-answer-yes');
+            const no = document.querySelector('.hug-answer-no');
+            const mainText = document.querySelector('.main-text');
+            const hugImg = document.querySelector('.hug');
+            function disableBoth() { yes.disabled = true; no.disabled = true; }
+            yes.addEventListener('click', function(){
+                mainText.textContent = 'YAY! Thank you!';
+                disableBoth();
+            });
+            no.addEventListener('click', function(){
+                mainText.textContent = 'Okay, maybe next time.';
+                const img = document.querySelector('.hug');
+                img.src = 'sob.gif';
+                disableBoth();
+            });
+            // keyboard accessibility: handle Enter/Space on buttons (already handled by native buttons)
+        })();
+    </script>
+</body>
+</html>
